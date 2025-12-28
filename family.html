@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>溫馨小叮嚀</title>
+    <style>
+        /* 背景設定 */
+        body {
+            background-color: #f0f2f5;
+            margin: 0;
+            overflow: hidden; /* 隱藏捲軸 */
+            font-family: "Microsoft JhengHei", sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 退出提示 */
+        #hint {
+            color: #888;
+            font-size: 14px;
+            z-index: 1000;
+        }
+
+        /* 便利貼樣式 */
+        .tip-card {
+            position: absolute;
+            width: 200px;
+            min-height: 60px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            z-index: 50;
+            transition: opacity 0.6s ease; /* 淡出效果 */
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* 進入動畫 */
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hint">點擊空白處或重新整理來重播</div>
+
+    <script>
+        // ===== 設定參數 =====
+        const NUM_WINDOWS = 100;       // 總共生成的卡片數量
+        const SPAWN_INTERVAL_MS = 200; // 生成間隔
+        const FADE_TIME_MS = 3000;     // 多久後開始淡出
+
+        const TIPS = [
+            "我愛媽媽!", "我愛爸爸!", "我愛阿嬤!", "我愛姐姐!", "我愛阿姨!", 
+            "我愛舅舅!", "我愛阿公!", "好好吃飯，好好睡覺，好好照顧自己！", 
+            "天氣冷了，要多穿一點！", "你是最棒的，我相信你可以的!", 
+            "要身體健康！陪我長大!", "要好好珍惜當下的每一刻!", 
+            "每天都要開開心心的哦!", "願你所有煩惱都消失!", 
+            "事業順利，賺大錢!", "我永遠在你身後支持你!", 
+            "休息是為了走更長的路!", "做自己喜歡的事，過自己想要的生活!"
+        ];
+
+        const BG_COLORS = [
+            '#FFF9C4', '#E1F5FE', '#E8F5E9', '#FCE4EC', '#F3E5F5', 
+            '#F5F5F5', '#FFCCBC', '#F1F8E9', '#E0F7FA', '#FFF3E0'
+        ];
+
+        function spawnTip() {
+            const tipText = TIPS[Math.floor(Math.random() * TIPS.length)];
+            const bgColor = BG_COLORS[Math.floor(Math.random() * BG_COLORS.length)];
+            
+            // 建立元素
+            const card = document.createElement('div');
+            card.className = 'tip-card animate-pop';
+            card.innerText = tipText;
+            card.style.backgroundColor = bgColor;
+
+            // 隨機位置 (扣除卡片寬高避開邊界)
+            const x = Math.random() * (window.innerWidth - 220);
+            const y = Math.random() * (window.innerHeight - 80);
+            card.style.left = `${x}px`;
+            card.style.top = `${y}px`;
+
+            // 隨機旋轉角度
+            const rotate = (Math.random() - 0.5) * 20;
+            card.style.transform = `rotate(${rotate}deg)`;
+
+            document.body.appendChild(card);
+
+            // 自動淡出並移除
+            setTimeout(() => {
+                card.style.opacity = '0';
+                setTimeout(() => card.remove(), 600);
+            }, FADE_TIME_MS + Math.random() * 2000);
+
+            // 點擊卡片立即消失
+            card.onclick = () => card.remove();
+        }
+
+        // 開始循環生成
+        let count = 0;
+        const interval = setInterval(() => {
+            spawnTip();
+            count++;
+            if (count >= NUM_WINDOWS) clearInterval(interval);
+        }, SPAWN_INTERVAL_MS);
+
+        // 模擬空白鍵功能：按下 Space 移除所有卡片
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                const cards = document.querySelectorAll('.tip-card');
+                cards.forEach(c => c.remove());
+            }
+        });
+
+    </script>
+</body>
+</html>
