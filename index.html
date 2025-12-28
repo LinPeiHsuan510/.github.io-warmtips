@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>送給最愛的家人</title>
+    <style>
+        body {
+            background: #fff5f7; /* 淡淡的粉色背景 */
+            margin: 0;
+            overflow: hidden;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            height: 100vh;
+            touch-action: none; /* 防止手機縮放干擾 */
+        }
+
+        /* 標題指示 */
+        .header {
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            color: #ff8fa3;
+            z-index: 1000;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .tip-card {
+            position: absolute;
+            width: 140px; /* 手機版寬度調小 */
+            padding: 12px;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+            color: #444;
+            transition: opacity 0.8s ease, transform 0.3s;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+            70% { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1) rotate(var(--r)); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">❤️ 點擊畫面有驚喜 ❤️</div>
+
+    <script>
+        const TIPS = ["我愛媽媽!", "我愛爸爸!", "我愛阿嬤!", "我愛姐姐!", "我愛阿姨!", "我愛舅舅!", "我愛阿公!", "好好吃飯，好好照顧自己！", "天氣冷了，多穿一點！", "你是最棒的!", "要身體健康！", "珍惜當下!", "每天都要開開心心!", "願你煩惱消失!", "平安喜樂!", "永遠支持你!", "休息一下吧!", "愛你喔!"];
+        const COLORS = ['#FFEBEE', '#E3F2FD', '#F1F8E9', '#FFFDE7', '#F3E5F5', '#E0F7FA'];
+
+        function createTip() {
+            const card = document.createElement('div');
+            card.className = 'tip-card';
+            card.innerText = TIPS[Math.floor(Math.random() * TIPS.length)];
+            
+            const bg = COLORS[Math.floor(Math.random() * COLORS.length)];
+            card.style.backgroundColor = bg;
+            
+            const x = Math.random() * (window.innerWidth - 160);
+            const y = Math.random() * (window.innerHeight - 100);
+            const rotate = (Math.random() - 0.5) * 30;
+            
+            card.style.left = x + 'px';
+            card.style.top = y + 'px';
+            card.style.setProperty('--r', rotate + 'deg');
+            card.style.animation = 'pop 0.5s forwards';
+
+            document.body.appendChild(card);
+
+            // 5秒後自動消失
+            setTimeout(() => {
+                card.style.opacity = '0';
+                setTimeout(() => card.remove(), 800);
+            }, 4000 + Math.random() * 2000);
+        }
+
+        // 自動生成
+        let timer = setInterval(createTip, 400);
+        setTimeout(() => clearInterval(timer), 30000); // 跑30秒後停止自動生成
+
+        // 手機點擊也可以手動生成
+        window.onclick = createTip;
+    </script>
+</body>
+</html>
